@@ -56,7 +56,7 @@ public class Day03 extends AbstractProblem<List<String>,  Integer> {
         for (int y = 0; y < grid.length; y++) {
             for (int x = 0; x < grid[y].length; x++) {
                 if (grid[y][x] == '*') {
-                    int[] c = new int[]{y, x};
+                    int[] c = {y, x};
                     List<Part> gears = parts.stream().filter(p -> p.sX == c[1] && p.sY == c[0]).toList();
                     if (gears.size() == 2) {
                         ratios += gears.getFirst().value * gears.get(1).value;

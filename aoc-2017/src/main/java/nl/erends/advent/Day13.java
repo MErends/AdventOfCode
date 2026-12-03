@@ -22,9 +22,11 @@ public class Day13 extends AbstractProblem<List<String>, Integer> {
         scannerMovingDown = new boolean[Integer.parseInt(input.getLast().split(":")[0].trim()) + 1];
         for (String line : input) {
             String[] words = line.split(":");
-            depthAtLevel[Integer.parseInt(words[0].trim())] = Integer.parseInt(words[1].trim());
-            scannerposition[Integer.parseInt(words[0].trim())] = Integer.parseInt(words[1].trim()) != 0 ? 1 : -1;
-            scannerMovingDown[Integer.parseInt(words[0].trim())] = true;
+            int level = Integer.parseInt(words[0].trim());
+            int depth = Integer.parseInt(words[1].trim());
+            depthAtLevel[level] = depth;
+            scannerposition[level] = depth == 0 ? -1 : 1;
+            scannerMovingDown[level] = true;
         }
         initializeScannerPositions();
         int answer1 = getPenalty();

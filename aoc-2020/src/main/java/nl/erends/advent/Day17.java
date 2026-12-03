@@ -9,7 +9,7 @@ public class Day17 extends AbstractProblem<List<String>, Integer> {
 
     private static final int CYCLES = 6;
     private int[][][][] grid;
-    private static final int[] DELTA = new int[]{-1, 0, 1};
+    private static final int[] DELTA = {-1, 0, 1};
 
     void main() {
         new Day17().setAndSolve(Util.readInput(2020, 17));

@@ -118,7 +118,7 @@ public class Day19 extends AbstractProblem<List<String>, Number> {
 
         private final int id;
         private final int[][] robotCost;
-        private final int[] maxRobots = new int[]{0, 0, 0, Integer.MAX_VALUE};
+        private final int[] maxRobots = {0, 0, 0, Integer.MAX_VALUE};
 
         private Blueprint(String line) {
             String[] words = line.split(" ");

@@ -153,7 +153,7 @@ public class Day13 extends AbstractProblem<List<String>, String> {
         @Override
         public int compareTo(Cart o) {
             int xCompare = Integer.compare(x, o.x);
-            return xCompare != 0 ? xCompare : Integer.compare(y, o.y);
+            return xCompare == 0 ? Integer.compare(y, o.y) : xCompare;
         }
 
         @Override

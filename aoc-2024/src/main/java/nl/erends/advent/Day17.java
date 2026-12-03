@@ -100,14 +100,14 @@ public class Day17 extends AbstractProblem<List<String>, String> {
                 int opcode = instructions.get(pointer++);
                 long operand = getValue(instructions.get(pointer++));
                 switch (opcode) {
-                    case 0 -> regA = (long) (regA / Math.pow(2.0, operand));
+                    case 0 -> regA = (long) (regA / Math.pow(2.0, (double) operand));
                     case 1 -> regB = regB ^ instructions.get(pointer - 1);
                     case 2 -> regB = operand % 8;
-                    case 3 -> pointer = regA != 0 ? instructions.get(pointer - 1) : pointer;
+                    case 3 -> pointer = regA == 0 ? pointer : instructions.get(pointer - 1);
                     case 4 -> regB = regB ^ regC;
                     case 5 -> output.add((int) (operand % 8));
-                    case 6 -> regB = (long) (regA / Math.pow(2.0, operand));
-                    case 7 -> regC = (long) (regA / Math.pow(2.0, operand));
+                    case 6 -> regB = (long) (regA / Math.pow(2.0, (double) operand));
+                    case 7 -> regC = (long) (regA / Math.pow(2.0, (double) operand));
                     default -> throw new IllegalArgumentException("Unknown opcode=" + opcode);
                 }
             }

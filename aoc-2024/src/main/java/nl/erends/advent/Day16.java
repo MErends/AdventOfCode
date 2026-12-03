@@ -64,7 +64,7 @@ public class Day16 extends AbstractProblem<List<String>, Integer> {
         List<State> states = new ArrayList<>();
         states.add(beginState);
         List<State> goodPaths = new ArrayList<>();
-        int[] targetPoints = new int[]{Integer.MAX_VALUE};
+        int[] targetPoints = {Integer.MAX_VALUE};
         while (!states.isEmpty()) {
             states.sort(Comparator.comparingInt(s -> s.points));
             State state = states.removeFirst();

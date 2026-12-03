@@ -114,7 +114,7 @@ public class Day11 extends AbstractProblem<List<String>, Integer> {
     }
 
     private int countNeighbors2(int x, int y) {
-        int[] neighbors = new int[]{0};
+        int[] neighbors = {0};
         lookN(x, y, neighbors);
         lookNE(x, y, neighbors);
         lookE(x, y, neighbors);
